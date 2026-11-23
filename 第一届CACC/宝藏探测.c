@@ -1,0 +1,58 @@
+#include<stdio.h>
+int main()
+{
+	int i,j,l,m=0,n,k,max1,max2,min1,min2,max,min,t=0,sign,count=0;
+	scanf("%d%d",&n,&k);
+	int a[n],b[n],c[n],d[n];
+	for(i=0;i<n;i++)
+	{
+		scanf("%d",&a[i]);
+	}
+	for(i=0;i<=n-2-k;i++)
+	{
+		for(j=0;j<=i;j++)
+		{
+			b[j]=a[j];
+		}
+		max1=min1=b[0];
+		for(j=0;j<=i;j++)
+		{
+			if(b[j]>max1)
+			max1=b[j];
+			if(b[j]<min1)
+			min1=b[j];
+		}
+		m=0;
+		for(l=i+k+1;l<n;l++)//由此可得i<=n-2-k 
+		{
+			c[m]=a[l];m++;
+		}
+		max2=min2=c[0],m=0;
+		for(l=i+k+1;l<n;l++)
+		{
+			if(c[m]>max2)
+			max2=c[m];
+			if(c[m]<min2)
+			min2=c[m];
+			m++;
+		}
+		if(max1>max2)
+		max=max1;
+		else
+		max=max2;
+		if(min1<min2)
+		min=min1;
+		else
+		min=min2;
+		sign=max-min;
+		d[count++]=sign;
+	}
+	sign=d[0];
+	for(i=0;i<count;i++)
+	{
+		if(sign>d[i])
+		sign=d[i];
+	}
+	printf("%d",sign);
+	return 0;
+}
