@@ -1,22 +1,9 @@
+# 隐私数据，绝不入库
+xwechat_files/
+Tencent Files/
+
 # 编译产物
 *.exe
 *.o
 *.obj
-*.out
-*.stackdump
-
-# 个人数据（绝对不要上传）
-xwechat_files/
-*.dat
-out/
-
-# 编辑器
-.vscode/
-.vs/
-*.layout
-
-# 其它不该进仓库的（本次排查发现）
-Tencent Files/
-deepseek-harness/
-desktop.ini
-*.ini
+a.out
